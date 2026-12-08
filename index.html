@@ -1,0 +1,76 @@
+<html>
+<head>
+<title>Shopping Cart Webpage</title>
+<style>
+  body { justify-content: center;
+     font-family: Arial,
+      sans-serif;
+       margin: 20px; }
+  h2 { text-align: center; color: #333; }
+  h3 { text-align: center; color: #555; }
+  ol { text-align: Center; list-style-type: decimal; padding-left: 20px; }
+  li { text-align: center; margin-bottom: 10px; }
+  button { margin-left: 10px; padding: 5px 10px; background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+  button:hover { background-color: #45a049; }
+</style>
+</head>
+<body>
+  <h2>Shopping Cart</h2>
+  <div>
+    <h3>Select items to add to cart</h3>
+    <ol>
+      <li>Laptop bag<br>Price: 2000</li>
+      <button onclick="addToCart('Laptop bag', 2000)">Add to Cart</button>
+      <li>Headphone <br>Price: 1500</li>
+      <button onclick="addToCart('Headphone', 1500)">Add to Cart</button>
+      <li>Computer Mouse <br>Price: 800</li>
+      <button onclick="addToCart('Computer Mouse', 800)">Add to Cart</button>
+    </ol>
+    <h3>Cart</h3>
+    <ul id="cartItems"></ul>
+    <h3>Total: $<span id="totalPrice">0</span></h3>
+  </div>
+
+  <script>
+    let cart = [];
+    let totalPrice = 0;
+
+    function addToCart(item, price) {
+      cart.push({ item, price });
+      totalPrice += price;
+      updateCartDisplay();
+    }
+
+    function updateCartDisplay() {
+      const cartItemsElement = document.getElementById('cartItems');
+      const totalPriceElement = document.getElementById('totalPrice');
+      
+      cartItemsElement.innerHTML = '';
+      totalPriceElement.textContent = totalPrice;
+
+      cart.forEach(cartItem => {
+        const listItem = document.createElement('li');
+        listItem.textContent = `${cartItem.item} - $${cartItem.price}`;
+
+        const removeButton = document.createElement('button');
+        removeButton.textContent = 'Remove';
+        removeButton.onclick = function() {
+          removeFromCart(cartItem);
+        };
+
+        listItem.appendChild(removeButton);
+        cartItemsElement.appendChild(listItem);
+      });
+    }
+
+    function removeFromCart(cartItem) {
+      const cartIndex = cart.indexOf(cartItem);
+      if (cartIndex !== -1) {
+        totalPrice -= cartItem.price;
+        cart.splice(cartIndex, 1);
+        updateCartDisplay();
+      }
+    }
+  </script>
+</body>
+</html>
